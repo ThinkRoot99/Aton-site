@@ -1,0 +1,142 @@
+<div class="acasa">
+<div class="w erou">
+  <div>
+    <p class="supra apare">Notițe rapide pentru Linux</p>
+    <h1 class="apare i1">Scrii acum. <em>Găsești oricând.</em></h1>
+    <p class="lead apare i2">Aton e pentru gândurile care nu pot aștepta: o listă, o idee, o rețetă. Primul rând e titlul, restul e notița. Se salvează singură, literă cu literă, iar căutarea o găsește chiar dacă scrii fără diacritice.</p>
+    <div class="actiuni apare i3"><a class="buton" href="#instalare">Instalează Aton</a><a class="buton al2" href="#ce-face">Vezi ce face</a></div>
+    <ul class="repede apare i3"><li>Gratuit și open source</li><li>Fișiere Markdown</li><li>Fără cont</li></ul>
+  </div>
+  <div class="apare i2">
+  {DEMO}
+    <p class="demo-sub">Încearcă: <button type="button">sedinta</button><button type="button">eliade carti</button><button type="button">craciun</button><output id="gasite" aria-live="polite" data-toate="{n} notițe de încercat" data-unu="O notiță găsită" data-mai="{n} notițe găsite" data-zero="Nicio notiță găsită"></output></p>
+  </div>
+</div>
+
+<section class="zona">
+  <div class="w">
+    <div class="cap">
+      <div class="apare"><p class="supra">01 Fereastra</p><h2>Lista în stânga. <em>Pagina în dreapta.</em></h2></div>
+      <p class="apare i1">Nimic altceva între tine și ce scrii: fără butoane de salvare, fără ferestre de nume de fișier, fără setări. Treci de la o notiță la alta cu un clic sau cu <kbd>Alt</kbd> <kbd>↓</kbd>.</p>
+    </div>
+    <figure class="ecran foaie-ecran apare">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="{A}assets/img/ro/intuneric-1100.webp 1100w, {A}assets/img/ro/intuneric-2200.webp 2200w" sizes="(max-width: 1180px) 100vw, 1100px">
+        <img src="{A}assets/img/ro/fereastra-2200.webp" srcset="{A}assets/img/ro/fereastra-1100.webp 1100w, {A}assets/img/ro/fereastra-2200.webp 2200w" sizes="(max-width: 1180px) 100vw, 1100px" width="2200" height="1400" alt="Fereastra Aton: lista notițelor în stânga, cu una fixată sus, și rețeta unei plăcinte cu mere deschisă în dreapta, cu titluri și liste evidențiate" loading="lazy">
+      </picture>
+      <figcaption>Aton urmează tema sistemului, deschisă sau întunecată.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="zona" id="ce-face">
+  <div class="w">
+    <p class="supra apare">02 Ce face</p>
+    <h2 class="apare">Puțin, <em>dar bine.</em></h2>
+    <p class="apare intro">Aton are doar ce-ți trebuie ca să notezi repede și să găsești ușor. Restul l-am lăsat deoparte, cu bună știință.</p>
+    <div class="carduri">
+      <article class="card apare">
+        <span class="tag">Un singur loc de scris</span>
+        <h3>Primul rând e titlul.</h3>
+        <p>Apeși <kbd>Ctrl</kbd> <kbd>N</kbd> și scrii. Nu dai nume, nu alegi un dosar. O notiță nouă lăsată goală dispare singură.</p>
+      </article>
+      <article class="card apare i1">
+        <span class="tag">Salvare automată</span>
+        <h3>Nu se pierde nicio literă.</h3>
+        <p>Notița se salvează la o clipă după ce te oprești din scris și pe loc când treci la alta, închizi fereastra sau se oprește calculatorul.</p>
+        <div class="jos linie-timp" aria-hidden="true"><span>scrii</span><i>→</i><span>0,3 s</span><i>→</i><span>salvat</span></div>
+      </article>
+      <article class="card apare i2">
+        <span class="tag">Căutare</span>
+        <h3>Te înțelege și fără diacritice.</h3>
+        <p>„scortisoara” găsește „scorțișoară”. Mai multe cuvinte se caută în orice ordine, iar ce ai găsit e evidențiat în text.</p>
+      </article>
+      <article class="card lat apare">
+        <div>
+          <span class="tag">Fișierele tale</span>
+          <h3>Fiecare notiță e un fișier Markdown.</h3>
+          <p>Stau în dosarul Aton din Documente, cu numele după titlu. Le deschizi cu orice program, le sincronizezi cu Syncthing sau Nextcloud, iar ce se schimbă în altă parte apare singur în Aton.</p>
+        </div>
+        <pre><code>~/Documente/Aton/
+├── Idei pentru weekend.md
+├── Plăcintă cu mere.md
+├── Ședința de luni.md
+└── .aton.json   <span class="c"># notițele fixate</span></code></pre>
+      </article>
+      <article class="card apare i1">
+        <span class="tag">Fără grijă</span>
+        <h3>Ai șters din greșeală?</h3>
+        <p><kbd>Ctrl</kbd> <kbd>Z</kbd> o aduce înapoi. Fișierul merge la coșul sistemului abia după ce nu mai poți anula, așa că îl găsești și acolo.</p>
+      </article>
+      <article class="card apare">
+        <span class="tag">Tastatură sau mouse</span>
+        <h3>Cum îți vine mai ușor.</h3>
+        <p>Orice se face și numai din tastatură, și numai cu mouse-ul: clic dreapta pe o notiță, notițe trase ca fișiere, fișiere trase în fereastră.</p>
+      </article>
+      <article class="card apare i1">
+        <span class="tag">Markdown ușor</span>
+        <h3>Titluri și liste, fără să te încurce.</h3>
+        <p>Titlurile, <b>aldinele</b>, <i>cursivele</i>, listele și legăturile se văd pe loc, iar semnele rămân acolo, doar mai stinse. <kbd>Ctrl</kbd>+clic deschide o legătură.</p>
+      </article>
+      <article class="card apare i2">
+        <span class="tag">Fișiere din afară</span>
+        <h3>Ai deja notițe?</h3>
+        <p>Deschide-le cu Aton din managerul de fișiere sau trage-le în fereastră. Merg și fișierele vechi din Windows, cu diacriticele corecte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="zona">
+  <div class="w">
+    <div class="cap">
+      <div class="apare"><p class="supra">03 Scurtături</p><h2>Ca și cum <em>n-ar exista mouse.</em></h2></div>
+      <p class="apare i1">Câteva taste ajung pentru tot. Restul le găsești oricând cu <kbd>Ctrl</kbd> <kbd>?</kbd>, în aplicație.</p>
+    </div>
+    <div class="scurtaturi apare">
+      <div><span>Notiță nouă</span><span><kbd>Ctrl</kbd> <kbd>N</kbd></span></div>
+      <div><span>Caută</span><span><kbd>Ctrl</kbd> <kbd>F</kbd></span></div>
+      <div><span>Notița de deasupra sau de dedesubt</span><span><kbd>Alt</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span></div>
+      <div><span>Din căutare sau din listă, în notiță</span><span><kbd>Enter</kbd></span></div>
+      <div><span>Fixează notița sus</span><span><kbd>Ctrl</kbd> <kbd>P</kbd></span></div>
+      <div><span>Înapoi în listă</span><span><kbd>Esc</kbd></span></div>
+      <div><span>Șterge notița</span><span><kbd>Ctrl</kbd> <kbd>D</kbd></span></div>
+      <div><span>Adu-o înapoi</span><span><kbd>Ctrl</kbd> <kbd>Z</kbd></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="zona stiri-zona">
+  <div class="w grila">
+    <div class="apare">
+      <p class="supra">04 Știri</p>
+      <h2>Ce e <em>nou.</em></h2>
+      <p>Fiecare versiune nouă, cu ce s-a schimbat în ea.</p>
+      <a class="buton al2" href="{L:news}">Toate știrile</a>
+    </div>
+    <div class="apare i1">
+{STIRI}
+    </div>
+  </div>
+</section>
+
+<section class="zona final" id="instalare">
+  <div class="w">
+    <div class="grila">
+      <div>
+        <p class="supra">05 Începe</p>
+        <h2>Prima notiță, <em>într-un minut.</em></h2>
+        <p>Versiunea {VER} merge pe Debian, Ubuntu, Linux Mint, Fedora, openSUSE, Arch și alte distribuții. Toți pașii sunt în <a href="{L:docs}#instalare">documentație</a>.</p>
+      </div>
+      <div class="terminal">
+        <div class="cap-t" aria-hidden="true"><i></i><i></i><i></i>&nbsp;Terminal</div>
+        <div class="corp">
+          <div class="com"># Instalează Aton din depozitul ThinkOpen</div>
+          <div class="rand-cmd"><code><span class="p" aria-hidden="true">$ </span>flatpak install --user {FLATPAKREF}</code><button class="copiaza" type="button" data-cmd="flatpak install --user {FLATPAKREF}" data-copiat="Copiat" hidden>Copiază</button></div>
+          <div class="alt"><span>Sau fără terminal:</span><span class="b"><a class="buton mic" href="{FLATPAKREF}">Instalează Aton</a><a class="buton mic al2" href="{APPIMAGE}">Descarcă AppImage</a></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>

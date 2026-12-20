@@ -1,0 +1,156 @@
+<h1>Documentația Aton</h1>
+<p class="lead">Tot ce face Aton, pe o singură pagină: cum îl instalezi, cum scrii și cum îți găsești notițele.</p>
+
+<nav class="cuprins" aria-label="Cuprins">
+  <a href="#instalare">Instalarea</a>
+  <a href="#primii-pasi">Primii pași</a>
+  <a href="#salvare">Salvarea</a>
+  <a href="#cautare">Căutarea</a>
+  <a href="#markdown">Markdown</a>
+  <a href="#fixate">Notițele fixate</a>
+  <a href="#stergere">Ștergerea</a>
+  <a href="#fisiere">Fișierele tale</a>
+  <a href="#din-afara">Fișiere din afară</a>
+  <a href="#mouse">Cu mouse-ul</a>
+  <a href="#scurtaturi">Scurtături de taste</a>
+  <a href="#dezinstalare">Dezinstalarea</a>
+  <a href="#ajutor">Ajutor</a>
+</nav>
+
+<h2 id="instalare">Instalarea</h2>
+<p>Aton vine ca Flatpak, din <a href="https://flatpak.thinkopen.ro/">depozitul Flatpak ThinkOpen</a>, semnat, și ca AppImage, pe <a href="{RELEASES}">pagina versiunilor</a>. Amândouă merg pe Debian 13, Ubuntu 24.04 și Linux Mint 22 sau mai noi, Fedora, openSUSE Leap 16, Arch și alte distribuții cel puțin la fel de noi.</p>
+
+<h3>Flatpak (recomandat)</h3>
+<p>Flatpak trebuie să fie instalat, cu Flathub adăugat: de acolo vine GNOME, pe care rulează Aton. Majoritatea distribuțiilor le au pe amândouă; pe Debian scrii <code>sudo apt install flatpak</code> și urmezi pașii de pe <a href="https://flathub.org/setup">flathub.org/setup</a>.</p>
+<p>Doar pentru tine, fără parolă:</p>
+<pre><code>flatpak install --user {FLATPAKREF}</code></pre>
+<p>Pentru toți utilizatorii calculatorului, cu parola de administrator:</p>
+<pre><code>flatpak install {FLATPAKREF}</code></pre>
+<p>Depozitul ThinkOpen se adaugă singur, cu numele <code>thinkopen</code>, dacă nu-l ai deja de la Lanruj sau Ratres. Unde e instalat GNOME Software sau Discover, deschizi <a href="{FLATPAKREF}">fișierul de instalare</a> și apeși Instalează. Actualizările vin singure, odată cu celelalte aplicații, sau cu <code>flatpak update</code>.</p>
+<p>Depozitul e semnat cu cheia „ThinkOpen Flatpak”, amprenta <code>53B6 167D BD79 B812 2F37 B488 6B01 D464 E5B9 BC0B</code>, care e deja în fișierul de instalare.</p>
+<p>Ca Flatpak, Aton poate scrie doar în dosarul lui, <code>Aton</code> din Documente. Fișierele de altundeva, pe care le adaugi sau în care salvezi o copie, trec prin fereastra de alegere a sistemului.</p>
+
+<h3>AppImage</h3>
+<p>AppImage-ul are tot ce-i trebuie; nu mai trebuie instalat nimic.</p>
+<ol>
+  <li>Descarci <code>Aton-{VER}-x86_64.AppImage</code> de pe <a href="{RELEASES}">pagina versiunilor</a> și îl pui unde vrei să-l ții, de exemplu în <code>~/Aplicații</code>.</li>
+  <li>Îl faci executabil: clic dreapta, Proprietăți, Permisiuni, permite rularea ca program; sau în terminal: <code>chmod +x Aton-{VER}-x86_64.AppImage</code>.</li>
+  <li>Dublu clic pe el, sau <code>./Aton-{VER}-x86_64.AppImage</code>.</li>
+</ol>
+<p>La fiecare pornire, Aton se adaugă în meniul de aplicații și în lista „Deschide cu” a fișierelor text și Markdown; dacă muți fișierul, lansatorul îl urmează. Pentru o versiune nouă, o descarci, o pornești o dată și ștergi fișierul vechi. Gear Lever și AppImageUpdate îl pot actualiza și ele.</p>
+
+<h2 id="primii-pasi">Primii pași</h2>
+<p>Fereastra are două părți: în stânga, căutarea și lista notițelor, cele mai noi sus; în dreapta, notița deschisă. La prima pornire te așteaptă o notiță de bun venit, pe care o poți șterge oricând.</p>
+<ol>
+  <li>Apeși <strong>+</strong> din colțul din stânga sus, sau <kbd>Ctrl</kbd>+<kbd>N</kbd>.</li>
+  <li>Scrii. <strong>Primul rând e titlul</strong> notiței, restul e textul ei. Titlul apare pe loc în listă.</li>
+  <li>Atât: nu există buton de salvare și nici nume de fișier de ales.</li>
+</ol>
+<p>Treci la altă notiță cu un clic în listă, cu <kbd>Alt</kbd>+<kbd>↑</kbd> și <kbd>Alt</kbd>+<kbd>↓</kbd>, sau cu <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> și <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>. O notiță nouă pe care n-ai scris nimic dispare singură când pleci de pe ea.</p>
+
+<h2 id="salvare">Salvarea</h2>
+<p>Aton salvează singur, ca să nu se piardă nicio literă:</p>
+<ul>
+  <li>la o clipă (0,3 secunde) după ce te oprești din scris;</li>
+  <li>pe loc când treci la altă notiță, când treci în altă fereastră, când închizi Aton și când se oprește calculatorul sau ieși din sesiune.</li>
+</ul>
+<p>Fiecare fișier se scrie întâi alături, apoi îl înlocuiește pe cel vechi dintr-o mișcare, așa că o notiță nu rămâne niciodată scrisă pe jumătate, nici dacă se ia curentul.</p>
+<p>Dacă salvarea nu merge (discul e plin, dosarul nu se poate scrie), Aton îți spune asta jos în fereastră, încearcă din nou la fiecare două secunde și nu se închide din prima, ca să nu pierzi ce ai scris. Ce ai scris rămâne în fereastră până se poate salva.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Z</kbd> și <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> anulează și refac scrisul din notița deschisă.</p>
+
+<h2 id="cautare">Căutarea</h2>
+<p>Apeși <kbd>Ctrl</kbd>+<kbd>F</kbd> sau dai clic în căsuța de sus și scrii. Lista se strânge pe măsură ce scrii și caută în titluri și în tot textul notițelor.</p>
+<ul>
+  <li>Diacriticele și literele mari nu contează: „scortisoara” găsește „Scorțișoară”.</li>
+  <li>Mai multe cuvinte trebuie să apară toate, în orice ordine: „eliade carti” găsește notița „Cărți de citit” în care e și Eliade.</li>
+  <li>Sus vin notițele fixate, apoi cele care au cuvintele în titlu, apoi restul.</li>
+  <li>Sub fiecare titlu din listă se vede bucata de text în care apare ce ai căutat. În notița deschisă, cuvintele găsite sunt evidențiate cu galben.</li>
+</ul>
+<p><kbd>Enter</kbd> deschide prima notiță găsită, cu cursorul pe primul cuvânt găsit. <kbd>↓</kbd> te duce în listă. <kbd>Esc</kbd> golește căutarea.</p>
+
+<h2 id="markdown">Markdown</h2>
+<p>Notițele sunt text simplu, în Markdown. Aton evidențiază semnele cele mai folosite, iar semnele rămân în text, doar mai stinse, ca fișierul să fie același oriunde l-ai deschide:</p>
+<table>
+  <thead><tr><th>Scrii</th><th>Vezi</th></tr></thead>
+  <tbody>
+    <tr><td><code># Titlu</code>, <code>## Subtitlu</code></td><td>titluri mai mari</td></tr>
+    <tr><td><code>**aldin**</code>, <code>*cursiv*</code>, <code>~~tăiat~~</code></td><td><b>aldin</b>, <i>cursiv</i>, <s>tăiat</s></td></tr>
+    <tr><td><code>- un rând</code>, <code>1. un rând</code></td><td>liste, cu semnul colorat</td></tr>
+    <tr><td><code>&gt; un citat</code></td><td>citat, cu litere înclinate</td></tr>
+    <tr><td><code>`cod`</code> și blocuri între <code>```</code></td><td>litere de cod</td></tr>
+    <tr><td><code>https://…</code>, <code>[text](https://…)</code></td><td>legături; <kbd>Ctrl</kbd>+clic le deschide în browser</td></tr>
+  </tbody>
+</table>
+
+<h2 id="fixate">Notițele fixate</h2>
+<p>Notițele de care ai nevoie des le fixezi sus în listă: <kbd>Ctrl</kbd>+<kbd>P</kbd>, butonul cu pioneză de deasupra notiței, sau clic dreapta pe notiță și <strong>Fixează sus</strong>. Aceeași comandă le desprinde. Notițele fixate rămân sus și la căutare.</p>
+
+<h2 id="stergere">Ștergerea</h2>
+<p>Ștergi notița deschisă cu <kbd>Ctrl</kbd>+<kbd>D</kbd>, cu butonul coș de deasupra ei sau din meniul de la clic dreapta; în listă merge și <kbd>Delete</kbd>.</p>
+<p>Notița dispare din listă, iar jos apare <strong>Anulează</strong>. Până se închide mesajul, <kbd>Ctrl</kbd>+<kbd>Z</kbd> în listă sau Anulează o aduc înapoi, neatinsă. Abia apoi fișierul merge la coșul sistemului, de unde îl mai poți scoate. Dacă sistemul nu are coș, fișierul ajunge în dosarul <code>.sterse</code>, lângă notițe.</p>
+
+<h2 id="fisiere">Fișierele tale</h2>
+<p>Fiecare notiță e un fișier <code>.md</code> în dosarul <code>Aton</code> din Documente (de obicei <code>~/Documente/Aton</code>). Meniul ☰ are <strong>Deschide dosarul cu notițe</strong>.</p>
+<ul>
+  <li><strong>Numele fișierului e titlul notiței.</strong> Când schimbi titlul, fișierul se redenumește singur, după ce pleci de pe notiță. Dacă două notițe au același titlu, a doua primește „ 2” la nume.</li>
+  <li><strong>Notițele fixate</strong> sunt ținute minte în <code>.aton.json</code>, în același dosar.</li>
+  <li><strong>Sincronizarea</strong> merge cu orice program care sincronizează un dosar: Syncthing, Nextcloud, Proton Drive. Un fișier apărut, schimbat sau șters în dosar se vede în Aton într-o clipă.</li>
+  <li><strong>Schimbată în două locuri.</strong> Dacă notița deschisă s-a schimbat și în altă parte cât timp scriai în ea, nu se pierde niciuna: cealaltă variantă devine o notiță separată, cu „(schimbată în altă parte)” în titlu.</li>
+</ul>
+<p>Copia de siguranță e simplă: copiezi dosarul.</p>
+
+<h2 id="din-afara">Fișiere din afară</h2>
+<p>Aton citește fișiere text (<code>.txt</code>) și Markdown (<code>.md</code>). Le aduci ca notițe noi, iar fișierul original rămâne neatins:</p>
+<ul>
+  <li>din meniul ☰, <strong>Adaugă din fișiere…</strong>, sau <kbd>Ctrl</kbd>+<kbd>O</kbd>, unul sau mai multe deodată;</li>
+  <li>trăgându-le din managerul de fișiere în fereastra Aton;</li>
+  <li>cu <strong>Deschide cu → Aton</strong> din managerul de fișiere. Un fișier deschis a doua oară nu se dublează: se deschide notița făcută din el.</li>
+</ul>
+<p>Fișierele vechi din Windows (codarea Windows-1250) se citesc cu diacriticele corecte.</p>
+<p>Invers, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> salvează o copie a notiței ca fișier <code>.md</code> sau <code>.txt</code>, unde vrei, iar <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> copiază toată notița, ca s-o lipești în altă parte.</p>
+
+<h2 id="mouse">Cu mouse-ul</h2>
+<ul>
+  <li>Clic pe o notiță o deschide; <strong>clic dreapta</strong> (sau apăsat lung, pe ecranele tactile) arată meniul ei: fixează sus, copiază, salvează o copie, șterge.</li>
+  <li>Butoanele de deasupra notiței: pioneza o fixează, coșul o șterge, săgeata salvează o copie, iar ultimul buton o copiază.</li>
+  <li>O notiță trasă din listă pe birou sau într-un dosar devine un fișier; un fișier tras în fereastră devine notiță.</li>
+  <li>Clic dreapta în text are și Anulează și Refă.</li>
+</ul>
+
+<h2 id="scurtaturi">Scurtături de taste</h2>
+<p>Toată aplicația merge și numai din tastatură. <kbd>Ctrl</kbd>+<kbd>?</kbd> le arată pe toate, în Aton.</p>
+<table>
+  <thead><tr><th>Tastele</th><th>Ce fac</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Notiță nouă</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Caută</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Lista de notițe</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>Din listă sau din căutare, în notiță</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>Din notiță în listă; în căutare, golește căutarea</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>Notița de deasupra sau de dedesubt</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>La fel, de oriunde</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Fixează notița sus sau o desprinde</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd>, în listă și <kbd>Delete</kbd></td><td>Șterge notița</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, în listă</td><td>Adu înapoi notița ștearsă</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>Copiază toată notița</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Salvează o copie ca fișier</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Adaugă notițe din fișiere</td></tr>
+    <tr><td><kbd>Menu</kbd> sau <kbd>Shift</kbd>+<kbd>F10</kbd>, în listă</td><td>Meniul notiței</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>Meniul aplicației</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>Toate scurtăturile</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd> sau <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Închide Aton</td></tr>
+  </tbody>
+</table>
+
+<h2 id="dezinstalare">Dezinstalarea</h2>
+<p>Dezinstalarea scoate aplicația, nu notițele: ele rămân în dosarul <code>Aton</code> din Documente până îl ștergi tu.</p>
+<p><strong>Flatpak:</strong></p>
+<pre><code>flatpak uninstall io.github.ThinkRoot99.Aton
+flatpak uninstall --unused</code></pre>
+<p><strong>AppImage:</strong> ștergi fișierul <code>.AppImage</code>, apoi lansatorul din meniu și iconițele:</p>
+<pre><code>rm ~/.local/share/applications/io.github.ThinkRoot99.Aton.desktop
+rm ~/.local/share/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Aton.svg
+rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Aton-symbolic.svg</code></pre>
+
+<h2 id="ajutor">Ajutor</h2>
+<p>Ai găsit ceva care nu merge sau ai o idee? Deschide o problemă pe <a href="{REPO}/issues">GitHub</a> sau scrie la <a href="mailto:{EMAIL}">{EMAIL}</a>. Codul sursă și instrucțiunile de construire sunt pe <a href="{REPO}">GitHub</a>.</p>

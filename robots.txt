@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aton.thinkopen.ro/sitemap.xml

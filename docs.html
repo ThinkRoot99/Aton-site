@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Aton</title>
+<meta name="description" content="How to install Aton, write and find your notes, and everything it does from the keyboard or with the mouse.">
+<link rel="canonical" href="https://aton.thinkopen.ro/docs.html">
+<link rel="alternate" hreflang="en" href="https://aton.thinkopen.ro/docs.html">
+<link rel="alternate" hreflang="ro" href="https://aton.thinkopen.ro/lang/ro/documentatie.html">
+<link rel="alternate" hreflang="x-default" href="https://aton.thinkopen.ro/docs.html">
+<link rel="alternate" type="application/rss+xml" title="Aton news" href="news.xml">
+<link rel="icon" href="assets/img/aton.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#f7f3ea" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141b25" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aton">
+<meta property="og:title" content="Documentation · Aton">
+<meta property="og:description" content="How to install Aton, write and find your notes, and everything it does from the keyboard or with the mouse.">
+<meta property="og:url" content="https://aton.thinkopen.ro/docs.html">
+<meta property="og:image" content="https://aton.thinkopen.ro/assets/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/rs-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css?v=000136f7d4">
+<script src="assets/js/main.js?v=0d86ef2312" defer></script>
+</head>
+<body>
+<a class="sari" href="#continut">Skip to content</a>
+<header class="sus">
+  <div class="w">
+    <a class="logo" href="./"><img src="assets/img/aton.svg" alt="" width="32" height="32">Aton</a>
+    <nav aria-label="Main"><a href="docs.html" aria-current="page">Docs</a><a href="news.html">News</a></nav>
+    <a class="limba" href="lang/ro/documentatie.html" hreflang="ro" lang="ro">Română</a>
+    <a class="pastila" href="./#install">Install</a>
+  </div>
+</header>
+<main id="continut" class="pagina">
+<h1>Aton documentation</h1>
+<p class="lead">Everything Aton does, on a single page: how to install it, how to write and how to find your notes.</p>
+
+<nav class="cuprins" aria-label="Contents">
+  <a href="#install">Installing</a>
+  <a href="#first-steps">First steps</a>
+  <a href="#saving">Saving</a>
+  <a href="#search">Search</a>
+  <a href="#markdown">Markdown</a>
+  <a href="#pinned">Pinned notes</a>
+  <a href="#deleting">Deleting</a>
+  <a href="#files">Your files</a>
+  <a href="#outside">Files from elsewhere</a>
+  <a href="#mouse">With the mouse</a>
+  <a href="#shortcuts">Keyboard shortcuts</a>
+  <a href="#uninstall">Uninstalling</a>
+  <a href="#help">Help</a>
+</nav>
+
+<h2 id="install">Installing</h2>
+<p>Aton comes as a Flatpak, from the signed <a href="https://flatpak.thinkopen.ro/">ThinkOpen Flatpak repository</a>, and as an AppImage, on the <a href="https://github.com/ThinkRoot99/Aton/releases/latest">releases page</a>. Both run on Debian 13, Ubuntu 24.04 and Linux Mint 22 or newer, Fedora, openSUSE Leap 16, Arch and other distributions at least as recent.</p>
+
+<h3>Flatpak (recommended)</h3>
+<p>Flatpak must be installed and Flathub added: the GNOME runtime Aton runs on comes from there. Most distributions have both; on Debian, run <code>sudo apt install flatpak</code> and follow <a href="https://flathub.org/setup">flathub.org/setup</a>.</p>
+<p>For you only, without a password:</p>
+<pre><code>flatpak install --user https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Aton.flatpakref</code></pre>
+<p>For all users of the computer, with your administrator password:</p>
+<pre><code>flatpak install https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Aton.flatpakref</code></pre>
+<p>The ThinkOpen repository is added by itself, as <code>thinkopen</code>, if you do not have it already from Lanruj or Ratres. Where GNOME Software or Discover is installed, opening the <a href="https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Aton.flatpakref">install file</a> and pressing Install does the same. Updates arrive by themselves, with your other apps, or with <code>flatpak update</code>.</p>
+<p>The repository is signed with the "ThinkOpen Flatpak" key, fingerprint <code>53B6 167D BD79 B812 2F37 B488 6B01 D464 E5B9 BC0B</code>, which is already in the install file.</p>
+<p>As a Flatpak, Aton can only write to its own folder, <code>Aton</code> in your Documents. Files from anywhere else, which you add or save a copy to, go through the system file chooser.</p>
+
+<h3>AppImage</h3>
+<p>The AppImage carries everything it needs; nothing else has to be installed.</p>
+<ol>
+  <li>Download <code>Aton-2.0.0-x86_64.AppImage</code> from the <a href="https://github.com/ThinkRoot99/Aton/releases/latest">releases page</a> and put it where you want to keep it, for example in <code>~/Applications</code>.</li>
+  <li>Make it executable: right-click it, Properties, Permissions, allow running it as a program; or in a terminal: <code>chmod +x Aton-2.0.0-x86_64.AppImage</code>.</li>
+  <li>Double-click it, or run <code>./Aton-2.0.0-x86_64.AppImage</code>.</li>
+</ol>
+<p>At every start, Aton adds itself to the applications menu and to the "Open With" list of text and Markdown files; if you move the file, the menu entry follows it. For a new version, download it, start it once and delete the old file. Gear Lever and AppImageUpdate can also update it.</p>
+
+<h2 id="first-steps">First steps</h2>
+<p>The window has two parts: on the left, the search and the list of notes, newest at the top; on the right, the open note. On the first start a welcome note is waiting for you, which you can delete any time.</p>
+<ol>
+  <li>Press <strong>+</strong> in the top left corner, or <kbd>Ctrl</kbd>+<kbd>N</kbd>.</li>
+  <li>Write. <strong>The first line is the title</strong> of the note, the rest is its text. The title shows in the list at once.</li>
+  <li>That's all: there is no save button and no file name to choose.</li>
+</ol>
+<p>Go to another note with a click in the list, with <kbd>Alt</kbd>+<kbd>↑</kbd> and <kbd>Alt</kbd>+<kbd>↓</kbd>, or with <kbd>Ctrl</kbd>+<kbd>Page Up</kbd> and <kbd>Ctrl</kbd>+<kbd>Page Down</kbd>. A new note you wrote nothing in disappears by itself when you leave it.</p>
+
+<h2 id="saving">Saving</h2>
+<p>Aton saves by itself, so that not a letter is lost:</p>
+<ul>
+  <li>a moment (0.3 seconds) after you stop typing;</li>
+  <li>at once when you go to another note, switch to another window, close Aton, and when the computer shuts down or you log out.</li>
+</ul>
+<p>Each file is first written next to the old one and then replaces it in a single step, so a note is never left half written, not even in a power cut.</p>
+<p>If saving does not work (the disk is full, the folder cannot be written to), Aton tells you at the bottom of the window, tries again every two seconds and does not close at the first attempt, so you don't lose what you wrote. Your text stays in the window until it can be saved.</p>
+<p><kbd>Ctrl</kbd>+<kbd>Z</kbd> and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> undo and redo typing in the open note.</p>
+
+<h2 id="search">Search</h2>
+<p>Press <kbd>Ctrl</kbd>+<kbd>F</kbd> or click the box at the top and type. The list narrows as you type and searches the titles and the whole text of the notes.</p>
+<ul>
+  <li>Accents and capital letters don't matter: "cafe" finds "Café".</li>
+  <li>Several words must all appear, in any order: "eliot books" finds the "Books to read" note that has Eliot in it.</li>
+  <li>Pinned notes come first, then the ones with the words in their title, then the rest.</li>
+  <li>Under each title in the list you see the bit of text where your search appears. In the open note, the words found are highlighted in yellow.</li>
+</ul>
+<p><kbd>Enter</kbd> opens the first note found, with the cursor on the first word found. <kbd>↓</kbd> takes you into the list. <kbd>Esc</kbd> clears the search.</p>
+
+<h2 id="markdown">Markdown</h2>
+<p>Notes are plain text, in Markdown. Aton highlights the most common marks, and the marks stay in the text, only fainter, so the file is the same wherever you open it:</p>
+<table>
+  <thead><tr><th>You type</th><th>You see</th></tr></thead>
+  <tbody>
+    <tr><td><code># Heading</code>, <code>## Subheading</code></td><td>larger headings</td></tr>
+    <tr><td><code>**bold**</code>, <code>*italic*</code>, <code>~~struck~~</code></td><td><b>bold</b>, <i>italic</i>, <s>struck</s></td></tr>
+    <tr><td><code>- a line</code>, <code>1. a line</code></td><td>lists, with a coloured mark</td></tr>
+    <tr><td><code>&gt; a quote</code></td><td>a quote, in italics</td></tr>
+    <tr><td><code>`code`</code> and blocks between <code>```</code></td><td>code letters</td></tr>
+    <tr><td><code>https://…</code>, <code>[text](https://…)</code></td><td>links; <kbd>Ctrl</kbd>+click opens them in your browser</td></tr>
+  </tbody>
+</table>
+
+<h2 id="pinned">Pinned notes</h2>
+<p>Pin the notes you need often to the top of the list: <kbd>Ctrl</kbd>+<kbd>P</kbd>, the pin button above the note, or right-click the note and <strong>Pin to the Top</strong>. The same command unpins them. Pinned notes stay on top when you search, too.</p>
+
+<h2 id="deleting">Deleting</h2>
+<p>Delete the open note with <kbd>Ctrl</kbd>+<kbd>D</kbd>, the trash button above it or the right-click menu; in the list, <kbd>Delete</kbd> works too.</p>
+<p>The note disappears from the list and <strong>Undo</strong> shows at the bottom. Until that message closes, <kbd>Ctrl</kbd>+<kbd>Z</kbd> in the list or Undo bring it back, untouched. Only then does the file go to the system trash, where you can still restore it from. If the system has no trash, the file goes to the <code>.sterse</code> folder next to your notes.</p>
+
+<h2 id="files">Your files</h2>
+<p>Every note is a <code>.md</code> file in the <code>Aton</code> folder in your Documents (usually <code>~/Documents/Aton</code>). The ☰ menu has <strong>Open the Notes Folder</strong>.</p>
+<ul>
+  <li><strong>The file name is the note's title.</strong> When you change the title, the file is renamed by itself once you leave the note. If two notes have the same title, the second gets " 2" added to its name.</li>
+  <li><strong>Pinned notes</strong> are remembered in <code>.aton.json</code>, in the same folder.</li>
+  <li><strong>Syncing</strong> works with any program that syncs a folder: Syncthing, Nextcloud, Proton Drive. A file added, changed or deleted in the folder shows up in Aton in a moment.</li>
+  <li><strong>Changed in two places.</strong> If the open note was also changed elsewhere while you were writing in it, neither version is lost: the other one becomes a separate note, with "(changed elsewhere)" in its title.</li>
+</ul>
+<p>Backing up is simple: copy the folder.</p>
+
+<h2 id="outside">Files from elsewhere</h2>
+<p>Aton reads text (<code>.txt</code>) and Markdown (<code>.md</code>) files. They come in as new notes, and the original file stays untouched:</p>
+<ul>
+  <li>from the ☰ menu, <strong>Add from Files…</strong>, or <kbd>Ctrl</kbd>+<kbd>O</kbd>, one or several at a time;</li>
+  <li>by dragging them from your file manager into the Aton window;</li>
+  <li>with <strong>Open With → Aton</strong> in your file manager. A file opened a second time is not duplicated: the note made from it opens.</li>
+</ul>
+<p>Old files from Windows (Windows-1250 encoding) are read with the right accented letters.</p>
+<p>The other way round, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> saves a copy of the note as a <code>.md</code> or <code>.txt</code> file, wherever you want, and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> copies the whole note, to paste it somewhere else.</p>
+
+<h2 id="mouse">With the mouse</h2>
+<ul>
+  <li>A click on a note opens it; a <strong>right-click</strong> (or a long press, on touch screens) shows its menu: pin, copy, save a copy, delete.</li>
+  <li>The buttons above the note: the pin pins it, the trash deletes it, the arrow saves a copy, and the last button copies it.</li>
+  <li>A note dragged from the list to the desktop or into a folder becomes a file; a file dropped into the window becomes a note.</li>
+  <li>Right-clicking the text also offers Undo and Redo.</li>
+</ul>
+
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<p>The whole app works with the keyboard alone. <kbd>Ctrl</kbd>+<kbd>?</kbd> shows them all, in Aton.</p>
+<table>
+  <thead><tr><th>Keys</th><th>What they do</th></tr></thead>
+  <tbody>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>New note</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Search</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>The list of notes</td></tr>
+    <tr><td><kbd>Enter</kbd></td><td>From the list or the search into the note</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>From the note to the list; in the search, clear it</td></tr>
+    <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> <kbd>↓</kbd></td><td>The note above or below</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Page Up</kbd> <kbd>Page Down</kbd></td><td>The same, from anywhere</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>P</kbd></td><td>Pin or unpin the note</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>D</kbd>, in the list also <kbd>Delete</kbd></td><td>Delete the note</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd>, in the list</td><td>Bring back the deleted note</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></td><td>Copy the whole note</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save a copy as a file</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Add notes from files</td></tr>
+    <tr><td><kbd>Menu</kbd> or <kbd>Shift</kbd>+<kbd>F10</kbd>, in the list</td><td>The note's menu</td></tr>
+    <tr><td><kbd>F10</kbd></td><td>The app menu</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>?</kbd></td><td>All the shortcuts</td></tr>
+    <tr><td><kbd>Ctrl</kbd>+<kbd>Q</kbd> or <kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Quit Aton</td></tr>
+  </tbody>
+</table>
+
+<h2 id="uninstall">Uninstalling</h2>
+<p>Uninstalling removes the app, not your notes: they stay in the <code>Aton</code> folder in your Documents until you delete it yourself.</p>
+<p><strong>Flatpak:</strong></p>
+<pre><code>flatpak uninstall io.github.ThinkRoot99.Aton
+flatpak uninstall --unused</code></pre>
+<p><strong>AppImage:</strong> delete the <code>.AppImage</code> file, then its menu entry and icons:</p>
+<pre><code>rm ~/.local/share/applications/io.github.ThinkRoot99.Aton.desktop
+rm ~/.local/share/icons/hicolor/scalable/apps/io.github.ThinkRoot99.Aton.svg
+rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Aton-symbolic.svg</code></pre>
+
+<h2 id="help">Help</h2>
+<p>Found something that does not work, or have an idea? Open an issue on <a href="https://github.com/ThinkRoot99/Aton/issues">GitHub</a> or write to <a href="mailto:contact@thinkopen.ro">contact@thinkopen.ro</a>. The source code and the build instructions are on <a href="https://github.com/ThinkRoot99/Aton">GitHub</a>.</p>
+
+</main>
+<footer>
+  <div class="w">
+    <nav aria-label="Footer"><a href="docs.html">Docs</a><a href="news.html">News</a><a href="mailto:contact@thinkopen.ro">Contact</a><a href="privacy.html">Privacy</a><a href="https://github.com/ThinkRoot99/Aton">Source code</a><a href="news.xml">RSS</a></nav>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · A <a href="https://thinkopen.ro/">ThinkOpen</a> project.</p>
+    <p>Aton is free software, released under the GPL-3.0-or-later licence.</p>
+  </div>
+</footer>
+</body>
+</html>

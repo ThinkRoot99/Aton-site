@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Aton news</title><link>https://aton.thinkopen.ro/news.html</link>
+  <description>New versions of Aton and what changed in them.</description><language>en</language>
+  <item><title>Aton 2.0.0: the first public version</title><link>https://aton.thinkopen.ro/news/aton-2-0-0.html</link><guid>https://aton.thinkopen.ro/news/aton-2-0-0.html</guid>
+    <pubDate>Sun, 20 Dec 2026 08:00:00 +0200</pubDate><description>Quick notes for Linux: the first line is the title, saving is automatic, search works without accents, and every note is a Markdown file.</description></item>
+</channel></rss>
