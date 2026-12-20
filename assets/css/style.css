@@ -211,11 +211,14 @@ mark.gasit.prima { background: var(--creion); color: var(--pe-creion); box-shado
 .hartie ul.stiri { padding: 0; }
 .hartie ul.stiri li { padding: 18px 0; border-bottom: 1px solid var(--linie); margin: 0; }
 .hartie ul.stiri li::before { content: none; }
-.stiri li > a { font: 600 21px "Roboto Serif", serif; text-decoration: none; }
+.stiri li > a { display: block; font: 600 22px/1.3 "Roboto Serif", serif; text-decoration: none; margin-top: 4px; }
+.stiri li > time { font: 13px "JetBrains Mono", monospace; color: var(--st2); }
 .stiri li p { margin: 4px 0 0; }
 
 /* Subsolul, în pagină */
-footer { width: 100%; max-width: 860px; margin: 80px auto 0; padding: 26px 56px 40px; border-top: 1px solid var(--linie); font-size: 14px; color: var(--st); }
+footer { width: 100%; max-width: 860px; margin: 80px auto 0; padding: 26px 56px 40px; font-size: 14px; color: var(--st); position: relative; }
+footer::before { content: ""; position: absolute; top: 0; left: 56px; right: 56px; border-top: 1px solid var(--linie); }
+footer p + p { margin-top: 2px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 10px; }
 footer nav a { color: var(--cerneala); text-decoration: none; }
 footer nav a:hover { text-decoration: underline; }
@@ -248,8 +251,115 @@ footer p { margin: 0; }
   .hartie td:first-child { white-space: normal; }
   .demo-sub output { margin-left: 0; width: 100%; }
 }
+
+/* Efectele: puține și liniștite, ca în aplicație */
+/* hârtia are o granulație fină, abia vizibilă */
+.dreapta { position: relative; isolation: isolate; }
+.dreapta::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .25  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+/* o lumină caldă în colțul paginii de start */
+.acasa { position: relative; }
+.acasa::before { content: ""; position: absolute; z-index: -1; top: -120px; right: -160px; width: 620px; height: 520px; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--creion) 20%, transparent), transparent); }
+/* „Găsești oricând.”: marcat cu galben, ca un rezultat al căutării */
+.erou h1 em { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--creion) 45%, transparent) 62%, color-mix(in srgb, var(--creion) 45%, transparent) 92%, transparent 92%) no-repeat 0 0 / 0% 100%; padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.js .erou h1 em { animation: marcaj 1.1s .55s cubic-bezier(.65, 0, .35, 1) forwards; }
+html:not(.js) .erou h1 em { background-size: 100% 100%; }
+@keyframes marcaj { to { background-size: 100% 100%; } }
+/* cursorul care clipește la capătul titlului, ca într-o notiță deschisă */
+.erou h1::after { content: ""; display: inline-block; width: .06em; height: .82em; margin-left: .08em; vertical-align: -.06em; background: var(--albastru); border-radius: 2px; animation: cursor 1.1s steps(1) infinite; }
+@keyframes cursor { 50% { opacity: 0; } }
+/* titlul și textul paginii de start intră pe rând */
+.js .erou > * { opacity: 0; transform: translateY(14px); animation: intra .7s cubic-bezier(.2, .7, .2, 1) forwards; }
+.js .erou > :nth-child(2) { animation-delay: .08s; } .js .erou > :nth-child(3) { animation-delay: .16s; } .js .erou > :nth-child(4) { animation-delay: .24s; }
+.js .erou > :nth-child(5) { animation-delay: .32s; } .js .erou > :nth-child(6) { animation-delay: .4s; }
+@keyframes intra { to { opacity: 1; transform: none; } }
+/* notițele următoare apar când ajungi la ele */
+.js .apare { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .apare.vazut { opacity: 1; transform: none; }
+/* cât ai citit din pagină: o linie subțire sub bara de sus */
+.progres { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; transform-origin: 0 50%; transform: scaleX(var(--citit, 0)); background: linear-gradient(90deg, var(--albastru), var(--creion)); }
+/* notița aleasă din listă are o bară albastră, ca în aplicație */
+.note-l a { position: relative; }
+.note-l a::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--albastru); transform: scaleY(0); transition: transform .25s cubic-bezier(.2, .7, .2, 1); }
+.note-l a[aria-current="true"]::before { transform: scaleY(1); }
+.logo img { transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
+.logo:hover img { transform: rotate(-8deg) scale(1.06); }
+/* butoanele și captura se ridică puțin sub mouse */
+.buton { position: relative; overflow: hidden; }
+.buton:not(.al2)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .22) 50%, transparent 70%); transform: translateX(-120%); transition: transform .7s ease; }
+.buton:not(.al2):hover::after { transform: translateX(120%); }
+.buton:hover { box-shadow: 0 16px 30px -14px rgba(31, 42, 55, .75); }
+.pastila { transition: transform .2s, filter .2s; }
+.pastila:hover { transform: translateY(-1px); }
+.ecran img { transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s; }
+.ecran:hover img { transform: translateY(-4px) scale(1.008); box-shadow: var(--umbra), 0 30px 60px -30px rgba(31, 42, 55, .45), 0 0 0 1px rgba(0, 0, 0, .06); }
+.stire { transition: border-color .2s, transform .25s, box-shadow .25s; }
+.stire:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -20px rgba(31, 42, 55, .5); }
+.demo-sub button { transition: background .2s, border-color .2s, transform .2s; }
+.demo-sub button:hover { transform: translateY(-1px); }
+.terminal { transition: box-shadow .4s; }
+.terminal:hover { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55); }
+
+/* Pagina 404: o notiță care lipsește */
+.b404 { min-height: 100vh; display: grid; place-items: center; background: var(--hartie2); }
+.nota-404 { max-width: 640px; padding: 48px 28px; }
+.nota-404 .logo { margin-bottom: 40px; }
+.cod-404 { font: 600 clamp(80px, 16vw, 150px)/1 "Roboto Serif", serif; margin: 0 0 6px; color: var(--linie); letter-spacing: -.03em; }
+.nota-404 h1 { font-size: clamp(30px, 5vw, 44px); }
+.nota-404 h2 { margin-top: 40px; font-size: 24px; }
+.nota-404 .nota-sep { margin-top: 48px; }
+
+/* Ecrane mari: mai mult loc pentru listă, litere puțin mai mari */
+@media (min-width: 1680px) {
+  .aplicatie { grid-template-columns: 340px minmax(0, 1fr); }
+  body { font-size: 18.5px; }
+  .hartie, footer { max-width: 940px; }
+}
+@media (min-width: 2400px) {
+  .aplicatie { grid-template-columns: 380px minmax(0, 1fr); }
+  body { font-size: 20px; }
+  .hartie, footer { max-width: 1020px; }
+}
+/* Tabletă: lista rămâne în stânga, dar mai îngustă */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .aplicatie { grid-template-columns: 250px minmax(0, 1fr); }
+  .hartie, footer { padding-left: 44px; padding-right: 44px; }
+}
+/* Pe ecranele tactile, filele se pot derula și se estompează la margine */
+@media (max-width: 900px) {
+  .note-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 28px), transparent); }
+  .note-l a::before { display: none; }
+  .note-l a[aria-current="true"] { border-color: color-mix(in srgb, var(--albastru) 45%, var(--linie)); }
+  .acasa::before { right: -260px; top: -160px; }
+  .progres { display: none; }
+}
+/* Telefon: siglă, căutare și limbă pe un singur rând, filele dedesubt */
+@media (max-width: 900px) {
+  .lista { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 8px 14px 0; }
+  .cap-l { display: contents; }
+  .logo { font-size: 19px; gap: 8px; }
+  .logo img { width: 26px; height: 26px; }
+  .cauta-l { grid-column: 2; grid-row: 1; margin: 0; }
+  .cauta-l input { padding: 7px 0; font-size: 16px; }
+  .limba { grid-column: 3; grid-row: 1; padding: 5px 4px; }
+  .note-l { grid-column: 1 / -1; margin: 0 -14px; padding: 8px 14px 9px; }
+  .gol-l { grid-column: 1 / -1; padding: 0 0 10px; }
+}
+@media (max-width: 380px) {
+  .lista { column-gap: 8px; }
+  .logo { font-size: 17px; gap: 6px; }
+  .logo img { width: 24px; height: 24px; }
+  .cauta-l { padding: 0 8px; gap: 6px; }
+  .hartie, footer { padding-left: 18px; padding-right: 18px; }
+  .erou h1 { font-size: 38px; }
+  .buton { padding: 11px 18px; }
+  .bara-d nav a { padding: 6px 6px; }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js .erou > *, .js .apare { opacity: 1; transform: none; }
+  .erou h1 em { background-size: 100% 100%; }
 }
 .hartie .demo ul { padding: 0 6px 8px; }
 .hartie .demo li::before { content: none; }

@@ -26,8 +26,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../assets/fonts/rs-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=dfb326166b">
-<script src="../../assets/js/main.js?v=64ddab462e" defer></script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=fb2414accf">
+<script src="../../assets/js/inceput.js?v=f0bf6b18fe"></script>
+<script src="../../assets/js/main.js?v=d707192921" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
@@ -39,14 +40,15 @@
   </div>
   <label class="cauta-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="cauta-site" type="search" placeholder="Caută pe pagină" aria-label="Caută pe pagină" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
   <nav class="note-l" aria-label="Pe această pagină">
-    <a href="./" data-tinta=""><b>Acasă</b><small>Notițe pentru Linux care își salvează singure fiecare literă și pe care le găsești într-o clipă, chiar și fără diacritice. Fișiere Markdown simple, gratuit, fără cont.</small></a><a href="documentatie.html" data-tinta=""><b>Documentație</b><small>Cum instalezi Aton, cum îți scrii și îți găsești notițele și tot ce face din tastatură sau cu mouse-ul.</small></a><a href="confidentialitate.html" data-tinta=""><b>Confidențialitate</b><small>Aton nu adună nimic despre tine, iar site-ul acesta nu te urmărește.</small></a>
-    <p class="gol-l" hidden>Nimic găsit pe pagina aceasta.</p>
+    <a href="./" data-tinta=""><b>Acasă</b><small>Notițe pentru Linux care se salvează singure, literă cu literă, și pe care le regăsești într-o clipă, chiar dacă scrii fără diacritice. Fișiere Markdown simple, gratuit și fără cont.</small></a><a href="documentatie.html" data-tinta=""><b>Documentație</b><small>Cum instalezi Aton, cum îți scrii și îți regăsești notițele, plus tot ce poți face de la tastatură sau cu mouse-ul.</small></a><a href="confidentialitate.html" data-tinta=""><b>Confidențialitate</b><small>Aton nu adună nimic despre tine, iar site-ul acesta nu te urmărește.</small></a>
+    <p class="gol-l" hidden>Nu s-a găsit nimic pe pagina aceasta.</p>
   </nav>
 </aside>
 <div class="dreapta">
 <header class="bara-d">
     <nav aria-label="Principal"><a href="./">Acasă</a><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a></nav>
     <a class="pastila" href="./#instalare">Instalează</a>
+    <span class="progres" aria-hidden="true"></span>
   </header>
   <main id="continut" class="hartie">
 <h1>Confidențialitate</h1>
@@ -56,14 +58,14 @@
   <p>Operatorul datelor este Moldovan Cristian, persoana care face și administrează Aton și celelalte proiecte ThinkOpen. În spatele aplicației nu e nicio firmă. Pentru orice întrebare despre datele tale, scrie la <a href="mailto:contact@thinkopen.ro">contact@thinkopen.ro</a>.</p>
   <h2>Aplicația</h2>
 <ul>
-  <li><strong>Nicio dată nu pleacă de pe calculatorul tău.</strong> Aton nu are cont, cloud, statistici sau telemetrie și nu se conectează la internet. Deschide o legătură în browser doar când dai <kbd>Ctrl</kbd>+clic pe ea într-o notiță sau clic în Despre Aton.</li>
+  <li><strong>Nicio dată nu pleacă de pe calculatorul tău.</strong> Aton nu are cont, cloud, statistici sau telemetrie și nu se conectează la internet. Deschide o legătură în browser doar când dai <kbd>Ctrl</kbd>+clic pe ea într-o notiță sau când dai clic pe una în fereastra Despre Aton.</li>
   <li><strong>Notițele tale sunt fișiere pe calculatorul tău</strong>, în dosarul <code>Aton</code> din Documente. Ajung în altă parte doar dacă le sincronizezi sau le copiezi tu.</li>
 </ul>
 <h2>Site-ul acesta</h2>
 <ul>
   <li><strong>Fără cookie-uri, fără statistici, fără reclame.</strong> Site-ul nu încarcă fonturi, scripturi sau imagini de pe alte site-uri.</li>
-  <li><strong>Limba aleasă</strong>, dacă folosești legătura de limbă de sus, se ține minte în spațiul local al browserului, pe dispozitivul tău, doar ca site-ul să se deschidă în limba aleasă. O poți șterge oricând din browser.</li>
-  <li><strong>Jurnalele serverului.</strong> Ca la majoritatea site-urilor, serverul care găzduiește site-ul poate păstra jurnale de acces obișnuite (de exemplu adresa dispozitivului și ora vizitei), pentru siguranță și ca site-ul să meargă. Nu sunt folosite ca să te identifice sau să te urmărească.</li>
+  <li><strong>Limba aleasă</strong>, dacă folosești legătura de limbă de sus, se păstrează în memoria locală a browserului, pe dispozitivul tău, doar pentru ca site-ul să se deschidă în limba aleasă. O poți șterge oricând din browser.</li>
+  <li><strong>Jurnalele serverului.</strong> Ca la majoritatea site-urilor, serverul care găzduiește site-ul poate păstra jurnale de acces obișnuite (de exemplu adresa dispozitivului și ora vizitei), pentru securitate și pentru buna funcționare a site-ului. Nu sunt folosite ca să te identifice sau să te urmărească.</li>
 </ul>
 <h2>De unde descarci aplicația</h2>
   <ul>
@@ -90,7 +92,8 @@
   </main>
 <footer>
     <nav aria-label="Subsol"><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a><a href="mailto:contact@thinkopen.ro">Contact</a><a href="confidentialitate.html">Confidențialitate</a><a href="https://github.com/ThinkRoot99/Aton">Codul sursă</a><a href="stiri.xml">RSS</a></nav>
-    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>. Aton este un program liber, sub licența GPL-3.0-or-later.</p>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>.</p>
+    <p>Aton este un program liber, sub licența GPL-3.0-or-later.</p>
   </footer>
 </div>
 </div>

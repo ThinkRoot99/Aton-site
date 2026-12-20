@@ -285,3 +285,29 @@ document.querySelectorAll(".copiaza").forEach(function (b) {
     }
   });
 })();
+
+// Efectele: notițele apar când ajungi la ele, iar linia de sub bara de sus arată cât ai citit.
+(function () {
+  var linisteste = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var de_aratat = [].slice.call(document.querySelectorAll(".acasa .nota:not(.erou), .stire, .hartie > figure, .hartie ul.stiri > li"));
+  if (!linisteste && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (intrari) {
+      intrari.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("vazut"); io.unobserve(x.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+    de_aratat.forEach(function (el) {
+      // ce se vede deja la încărcare (sau prin #legătură) nu mai așteaptă
+      if (el.getBoundingClientRect().top < innerHeight * 0.92) return;
+      el.classList.add("apare"); io.observe(el);
+    });
+  }
+  var bara = document.querySelector(".progres");
+  if (!bara) return;
+  var cadru = 0;
+  var masoara = function () {
+    var tot = document.documentElement.scrollHeight - innerHeight;
+    bara.style.setProperty("--citit", tot > 0 ? Math.min(1, scrollY / tot).toFixed(4) : 0);
+  };
+  addEventListener("scroll", function () { cancelAnimationFrame(cadru); cadru = requestAnimationFrame(masoara); }, { passive: true });
+  addEventListener("resize", masoara);
+  masoara();
+})();

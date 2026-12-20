@@ -33,12 +33,12 @@ PAGES = {
 FEEDS = {"en": "news.xml", "ro": "lang/ro/stiri.xml"}
 NAV = {"en": [("docs", "Docs"), ("news", "News")], "ro": [("docs", "Documentație"), ("news", "Știri")]}
 TEXTE = {
-    "home": {"en": ("Aton: quick notes, easy to write and easy to find", "Notes for Linux that save every letter by themselves and that you find again in a blink, even without accents. Plain Markdown files, free, no account."),
-             "ro": ("Aton: notițe rapide, scrise și găsite ușor", "Notițe pentru Linux care își salvează singure fiecare literă și pe care le găsești într-o clipă, chiar și fără diacritice. Fișiere Markdown simple, gratuit, fără cont.")},
-    "docs": {"en": ("Documentation · Aton", "How to install Aton, write and find your notes, and everything it does from the keyboard or with the mouse."),
-             "ro": ("Documentație · Aton", "Cum instalezi Aton, cum îți scrii și îți găsești notițele și tot ce face din tastatură sau cu mouse-ul.")},
-    "news": {"en": ("News · Aton", "New versions of Aton, quick notes for Linux, and what changed in each of them."),
-             "ro": ("Știri · Aton", "Versiunile noi ale lui Aton, notițele rapide pentru Linux, și ce s-a schimbat în fiecare.")},
+    "home": {"en": ("Aton: quick notes, easy to write and easy to find", "Notes for Linux that save themselves, letter by letter, and that you find again in a moment, even if you leave out the accents. Plain Markdown files, free, no account needed."),
+             "ro": ("Aton: notițe rapide, scrise și găsite ușor", "Notițe pentru Linux care se salvează singure, literă cu literă, și pe care le regăsești într-o clipă, chiar dacă scrii fără diacritice. Fișiere Markdown simple, gratuit și fără cont.")},
+    "docs": {"en": ("Documentation · Aton", "How to install Aton, how to write and find your notes, and everything you can do with the keyboard or the mouse."),
+             "ro": ("Documentație · Aton", "Cum instalezi Aton, cum îți scrii și îți regăsești notițele, plus tot ce poți face de la tastatură sau cu mouse-ul.")},
+    "news": {"en": ("News · Aton", "New versions of Aton, quick notes for Linux, and what each one brings."),
+             "ro": ("Știri · Aton", "Versiunile noi ale aplicației Aton, pentru notițe rapide pe Linux, și ce aduce fiecare.")},
     "privacy": {"en": ("Privacy · Aton", "Aton does not collect anything about you, and this website does not track you."),
                 "ro": ("Confidențialitate · Aton", "Aton nu adună nimic despre tine, iar site-ul acesta nu te urmărește.")},
 }
@@ -153,6 +153,7 @@ def head(lang, key, title, description, articol=None):
 <link rel="preload" href="{A}assets/fonts/rs-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{A}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{A}assets/css/style.css?v={amprenta("assets/css/style.css")}">
+<script src="{A}assets/js/inceput.js?v={amprenta("assets/js/inceput.js")}"></script>
 <script src="{A}assets/js/main.js?v={amprenta("assets/js/main.js")}" defer></script>{ld}
 </head>'''
 
@@ -194,7 +195,7 @@ def lista(lang, key, corp):
         li.append(f'<a href="{href}" data-tinta="{"" if id_.startswith("@") else id_}"><b>{pin}{html.escape(titlu)}</b><small>{html.escape(rez)}</small></a>')
     cauta = ("Search this page", "Caută pe pagină")[n]
     pagini = ("On this page", "Pe această pagină")[n]
-    gol = ("Nothing found on this page.", "Nimic găsit pe pagina aceasta.")[n]
+    gol = ("Nothing found on this page.", "Nu s-a găsit nimic pe pagina aceasta.")[n]
     return f'''<aside class="lista">
   <div class="cap-l">
     <a class="logo" href="{rel(me, PAGES["home"][n])}"><img src="{root(me)}assets/img/aton.svg" alt="" width="30" height="30">Aton</a>
@@ -218,6 +219,7 @@ def bara(lang, key):
     return f'''<header class="bara-d">
     <nav aria-label="{"Main" if lang == "en" else "Principal"}">{links}</nav>
     <a class="pastila" href="{"" if key == "home" else rel(me, PAGES["home"][n])}{instal[0]}">{instal[1]}</a>
+    <span class="progres" aria-hidden="true"></span>
   </header>'''
 
 
@@ -235,7 +237,8 @@ def footer(lang, key):
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'''<footer>
     <nav aria-label="{"Footer" if lang == "en" else "Subsol"}">{nav}</nav>
-    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · {proiect} {legal}</p>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · {proiect}</p>
+    <p>{legal}</p>
   </footer>'''
 
 
@@ -325,9 +328,9 @@ def main():
             sus = f'<p><a class="inapoi" href="{{L:news}}">{inapoi}</a></p>\n<p class="data"><time datetime="{d}">{data_frumoasa(d, lang)}</time></p>\n<h1>{titlu}</h1>\n'
             pagina(lang, key, sus + corp, f"{titlu} · Aton", rezumat, articol=(d, titlu, corp))
             items.append((d, s, titlu, rezumat))
-        lista = "\n".join(f'<li><a href="{{L:stire:{s}}}">{t}</a><p><time datetime="{d}">{data_frumoasa(d, lang)}</time>. {r}</p></li>' for d, s, t, r in items)
+        lista = "\n".join(f'<li><time datetime="{d}">{data_frumoasa(d, lang)}</time><a href="{{L:stire:{s}}}">{t}</a><p>{r}</p></li>' for d, s, t, r in items)
         h = ("News", "Știri")[n]
-        lead = ("New versions of Aton and what changed in them.", "Versiunile noi ale lui Aton și ce s-a schimbat în ele.")[n]
+        lead = ("New versions of Aton and what each one brings.", "Versiunile noi ale aplicației Aton și ce aduce fiecare.")[n]
         pagina(lang, "news", f'<h1>{h}</h1>\n<p class="lead">{lead}</p>\n<ul class="stiri">\n{lista}\n</ul>', *TEXTE["news"][lang])
         # RSS
         rss = "".join(f"""
@@ -341,8 +344,15 @@ def main():
 ''')
     # 404, robots, sitemap, .htaccess
     scrie("404.html", head("en", "home", "Page not found · Aton", "This page does not exist.").replace(" data-acasa-en", "").replace('href="assets', 'href="/assets').replace('src="assets', 'src="/assets')
-          + '\n<body>\n<main id="continut" class="pagina"><h1>Page not found</h1><p class="lead">This page does not exist, or it has moved. <a href="/">Go to the home page</a>.</p>'
-          + '<p class="lead" lang="ro">Pagina nu există sau s-a mutat. <a href="/lang/ro/">Mergi la prima pagină</a>.</p></main>\n</body>\n</html>\n')
+          + '\n<body class="b404">\n<main id="continut" class="hartie nota-404">'
+          + '<a class="logo" href="/"><img src="/assets/img/aton.svg" alt="" width="30" height="30">Aton</a>'
+          + '<p class="cod-404" aria-hidden="true">404</p>'
+          + '<h1>This note does not exist.</h1><p class="lead">It may have moved, or the address has a typo. All the other notes are where they should be.</p>'
+          + '<div class="actiuni"><a class="buton" href="/">Home page</a><a class="buton al2" href="/docs.html">Documentation</a></div>'
+          + '<hr class="nota-sep">'
+          + '<h2 lang="ro">Notița aceasta nu există.</h2><p lang="ro">Poate s-a mutat sau adresa are o greșeală. Toate celelalte notițe sunt la locul lor.</p>'
+          + '<div class="actiuni" lang="ro"><a class="buton mic" href="/lang/ro/">Prima pagină</a><a class="buton mic al2" href="/lang/ro/documentatie.html">Documentația</a></div>'
+          + '</main>\n</body>\n</html>\n')
     scrie("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
     # harta site-ului: fiecare pagină cu ziua ultimei schimbări și perechea ei în cealaltă limbă
     urls = "".join(f"\n  <url><loc>{url_of(p)}</loc><lastmod>{ultima_schimbare(p)}</lastmod>"

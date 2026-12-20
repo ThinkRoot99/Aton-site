@@ -4,12 +4,12 @@
   <p class="lead">Aton is for the thoughts that can't wait: a list, an idea, a recipe. The first line is the title, the rest is the note. It saves itself, letter by letter, and search finds it even when you leave out the accents.</p>
   <div class="actiuni"><a class="buton" href="#install">Install Aton</a><a class="buton al2" href="#search">Try the search</a></div>
   <ul class="repede"><li>Free and open source</li><li>Markdown files</li><li>No account</li></ul>
-  <p class="sfat">This page is made like an Aton window: the notes are on the left, and the search at the top works on everything written here, accents or not. Press <kbd>/</kbd> and try it.</p>
+  <p class="sfat">This page is made like an Aton window: each section is a note in the list, and the search box above the list looks through the whole page, accents or not. Try it: press <kbd>/</kbd> or tap the search box.</p>
 </section>
 
 <section id="window" data-titlu="The window" data-rezumat="The list on the left, the page on the right. Nothing between you and what you write." class="nota">
   <h2>The window</h2>
-  <p>The list on the left, the page on the right. Nothing between you and what you write: no save buttons, no file name dialogs, no settings. Move from one note to the next with a click or with <kbd>Alt</kbd> <kbd>↓</kbd>.</p>
+  <p>The list on the left, the page on the right. Nothing between you and what you write: no save buttons, no dialogs asking for a file name, no settings. Move from one note to the next with a click or with <kbd>Alt</kbd> <kbd>↓</kbd>.</p>
   <figure class="ecran">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="{A}assets/img/en/intuneric-1100.webp 1100w, {A}assets/img/en/intuneric-2200.webp 2200w" sizes="(max-width: 1100px) 100vw, 820px">
@@ -23,25 +23,25 @@
   <h2>What it does</h2>
   <p>Little, but well. Aton has only what you need to write things down quickly and find them easily; the rest was left out on purpose.</p>
   <ul class="md">
-    <li><strong>The first line is the title.</strong> Press <kbd>Ctrl</kbd> <kbd>N</kbd> and write. No names to give, no folders to choose. A new note left empty disappears by itself.</li>
-    <li><strong>Not a letter is lost.</strong> The note is saved a moment after you stop typing, and at once when you switch notes, close the window or the computer shuts down.</li>
+    <li><strong>The first line is the title.</strong> Press <kbd>Ctrl</kbd> <kbd>N</kbd> and write. No name to give, no folder to choose. A new note left empty disappears by itself.</li>
+    <li><strong>Not a single letter is lost.</strong> The note is saved a moment after you stop typing, and right away when you switch notes, close the window or the computer shuts down.</li>
     <li><strong>Deleted it by mistake?</strong> <kbd>Ctrl</kbd> <kbd>Z</kbd> brings it back. The file goes to the system trash only once you can no longer undo.</li>
-    <li><strong>Keyboard or mouse,</strong> whichever comes easier: right-click a note, drag notes out as files, drop files into the window.</li>
-    <li><strong>Light Markdown.</strong> Headings, <b>bold</b>, <i>italics</i>, lists and links show at once, and the marks stay there, only fainter. Like here.</li>
-    <li><strong>Already have notes?</strong> Open them with Aton from your file manager or drop them into the window. Old files from Windows work too, with the right accented letters.</li>
+    <li><strong>Keyboard or mouse,</strong> whichever suits you: a right-click menu, notes you drag out as files, files you drop into the window.</li>
+    <li><strong>Light Markdown.</strong> Headings, <b>bold</b>, <i>italics</i>, lists and links show at once, and the marks stay in the text, just fainter. Like here.</li>
+    <li><strong>Already have notes?</strong> Open them with Aton from your file manager or drop them into the window. Even old Windows files open with the correct accented letters.</li>
   </ul>
 </section>
 
-<section id="search" data-titlu="Search" data-rezumat="It understands you, accents or not. Try it on the sample notes." class="nota">
+<section id="search" data-titlu="Search" data-rezumat="It understands you, with or without accents. Try it on the sample notes." class="nota">
   <h2>Search</h2>
-  <p>"cafe" finds "café". Several words are searched in any order; pinned notes come first, then the ones with the words in their title, and what was found is highlighted in the text. Try it here, on a few sample notes:</p>
+  <p>"cafe" finds "café". When you type several words, their order doesn't matter. Pinned notes come first, then the ones with the words in their title, and whatever matches is highlighted in the text. Try it here, on a few sample notes:</p>
   {DEMO}
   <p class="demo-sub">Try: <button type="button">monday</button><button type="button">eliot books</button><button type="button">christmas</button><output id="gasite" aria-live="polite" data-toate="{n} sample notes" data-unu="One note found" data-mai="{n} notes found" data-zero="No notes found"></output></p>
 </section>
 
 <section id="files" data-titlu="Your files" data-rezumat="Every note is a Markdown file, in the Aton folder in your Documents." class="nota">
   <h2>Your files</h2>
-  <p>Every note is a Markdown file, in the Aton folder in your Documents, named after its title. Open them with any program and sync them with Syncthing or Nextcloud; whatever changes elsewhere shows up in Aton by itself. Backing up is simple: copy the folder.</p>
+  <p>Every note is a Markdown file, in the Aton folder in your Documents, named after its title. Open them with any program and sync them with Syncthing or Nextcloud; anything changed elsewhere shows up in Aton by itself. Backing up is simple: copy the folder.</p>
   <pre><code>~/Documents/Aton/
 ├── Weekend ideas.md
 ├── Apple pie.md
@@ -49,9 +49,9 @@
 └── .aton.json   <span class="com"># the pinned notes</span></code></pre>
 </section>
 
-<section id="shortcuts" data-titlu="Shortcuts" data-rezumat="As if there were no mouse: a few keys are enough for everything." class="nota">
+<section id="shortcuts" data-titlu="Shortcuts" data-rezumat="Work without the mouse: a few keys are all you need." class="nota">
   <h2>Shortcuts</h2>
-  <p>As if there were no mouse. A few keys are enough for everything; you can see them all any time with <kbd>Ctrl</kbd> <kbd>?</kbd>, in the app.</p>
+  <p>You can work without ever touching the mouse. A few keys are all you need, and in the app <kbd>Ctrl</kbd> <kbd>?</kbd> shows them all.</p>
   <table class="taste-t">
     <tbody>
       <tr><td>New note</td><td><kbd>Ctrl</kbd> <kbd>N</kbd></td></tr>

@@ -26,8 +26,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../assets/fonts/rs-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/style.css?v=dfb326166b">
-<script src="../assets/js/main.js?v=64ddab462e" defer></script>
+<link rel="stylesheet" href="../assets/css/style.css?v=fb2414accf">
+<script src="../assets/js/inceput.js?v=f0bf6b18fe"></script>
+<script src="../assets/js/main.js?v=d707192921" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Aton 2.0.0: the first public version", "description": "Quick notes for Linux: the first line is the title, saving is automatic, search works without accents, and every note is a Markdown file.", "datePublished": "2026-12-20", "url": "https://aton.thinkopen.ro/news/aton-2-0-0.html", "mainEntityOfPage": "https://aton.thinkopen.ro/news/aton-2-0-0.html", "image": "https://aton.thinkopen.ro/assets/img/en/fereastra-2200.webp", "inLanguage": "en", "author": {"@type": "Organization", "name": "ThinkOpen", "url": "https://thinkopen.ro/"}, "publisher": {"@type": "Organization", "name": "ThinkOpen", "url": "https://thinkopen.ro/"}, "about": {"@type": "SoftwareApplication", "name": "Aton", "url": "https://aton.thinkopen.ro/"}}</script>
 </head>
 <body>
@@ -40,7 +41,7 @@
   </div>
   <label class="cauta-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="cauta-site" type="search" placeholder="Search this page" aria-label="Search this page" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
   <nav class="note-l" aria-label="On this page">
-    <a href="../" data-tinta=""><b>Home</b><small>Notes for Linux that save every letter by themselves and that you find again in a blink, even without accents. Plain Markdown files, free, no account.</small></a><a href="../docs.html" data-tinta=""><b>Documentation</b><small>How to install Aton, write and find your notes, and everything it does from the keyboard or with the mouse.</small></a><a href="../privacy.html" data-tinta=""><b>Privacy</b><small>Aton does not collect anything about you, and this website does not track you.</small></a>
+    <a href="../" data-tinta=""><b>Home</b><small>Notes for Linux that save themselves, letter by letter, and that you find again in a moment, even if you leave out the accents. Plain Markdown files, free, no account needed.</small></a><a href="../docs.html" data-tinta=""><b>Documentation</b><small>How to install Aton, how to write and find your notes, and everything you can do with the keyboard or the mouse.</small></a><a href="../privacy.html" data-tinta=""><b>Privacy</b><small>Aton does not collect anything about you, and this website does not track you.</small></a>
     <p class="gol-l" hidden>Nothing found on this page.</p>
   </nav>
 </aside>
@@ -48,6 +49,7 @@
 <header class="bara-d">
     <nav aria-label="Main"><a href="../">Home</a><a href="../docs.html">Docs</a><a href="../news.html" aria-current="page">News</a></nav>
     <a class="pastila" href="../#install">Install</a>
+    <span class="progres" aria-hidden="true"></span>
   </header>
   <main id="continut" class="hartie">
 <p><a class="inapoi" href="../news.html">← All news</a></p>
@@ -58,25 +60,26 @@
 <h2>What you get</h2>
 <ul>
   <li><strong>One place to write:</strong> the first line is the title, the rest is the note. A new note left empty disappears by itself.</li>
-  <li><strong>Automatic saving, nothing lost:</strong> a moment after you stop typing, and at once when you switch notes, close the window or the computer shuts down.</li>
-  <li><strong>Search</strong> without accents or capital letters, with several words in any order, and what was found highlighted in the text.</li>
+  <li><strong>Automatic saving, nothing lost:</strong> a moment after you stop typing, and right away when you switch notes, close the window or the computer shuts down.</li>
+  <li><strong>Search</strong> that ignores accents and capital letters, takes several words in any order and highlights the matches in the text.</li>
   <li><strong>Markdown files</strong> in the Aton folder in your Documents, which you open with any program and sync however you like. Whatever changes elsewhere shows up in Aton by itself.</li>
   <li><strong>Light Markdown:</strong> headings, bold, italics, lists, code and links, highlighted as you type.</li>
-  <li><strong>Deleting with undo</strong>, then to the system trash.</li>
-  <li><strong>Everything with the keyboard, or everything with the mouse</strong>, with right-click menus, notes dragged out as files and files dropped into the window.</li>
-  <li><strong>In English and Romanian</strong>, day and night, following your system.</li>
+  <li><strong>Deleting you can undo</strong>; only then does the note go to the system trash.</li>
+  <li><strong>Everything from the keyboard, or everything with the mouse:</strong> right-click menus, notes dragged out as files and files dropped into the window.</li>
+  <li><strong>In English and Romanian</strong>, light or dark, following your system.</li>
 </ul>
 <h2>Why 2.0.0</h2>
-<p>Aton grew out of a smaller app, written in Python and used only at home. Version 2.0.0 is rewritten from scratch in Rust, with GTK4 and Libadwaita, like Lanruj and Ratres: it starts quickly and comes in packages that run on any distribution.</p>
+<p>Aton grew out of a smaller app, written in Python and used only at home. Version 2.0.0 is a rewrite from scratch in Rust, with GTK4 and Libadwaita, like Lanruj and Ratres: it starts quickly and comes in packages that run on any distribution.</p>
 <h2>Installing</h2>
-<p>From the signed <a href="https://flatpak.thinkopen.ro/">ThinkOpen Flatpak repository</a>, which updates itself:</p>
+<p>From the signed <a href="https://flatpak.thinkopen.ro/">ThinkOpen repository</a>, with automatic updates:</p>
 <pre><code>flatpak install --user https://flatpak.thinkopen.ro/io.github.ThinkRoot99.Aton.flatpakref</code></pre>
-<p>Or as an AppImage, from the <a href="https://github.com/ThinkRoot99/Aton/releases/latest">releases page</a>. Both run on Debian 13, Ubuntu 24.04, Fedora, openSUSE Leap 16, Arch and newer. All the changes are in the <a href="https://github.com/ThinkRoot99/Aton/blob/main/CHANGELOG.md">changelog</a>.</p>
+<p>Or as an AppImage, from the <a href="https://github.com/ThinkRoot99/Aton/releases/latest">releases page</a>. Both run on Debian 13, Ubuntu 24.04, Fedora, openSUSE Leap 16, Arch or newer. All the changes are in the <a href="https://github.com/ThinkRoot99/Aton/blob/main/CHANGELOG.md">changelog</a>.</p>
 
   </main>
 <footer>
     <nav aria-label="Footer"><a href="../docs.html">Docs</a><a href="../news.html">News</a><a href="mailto:contact@thinkopen.ro">Contact</a><a href="../privacy.html">Privacy</a><a href="https://github.com/ThinkRoot99/Aton">Source code</a><a href="../news.xml">RSS</a></nav>
-    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · A <a href="https://thinkopen.ro/">ThinkOpen</a> project. Aton is free software, released under the GPL-3.0-or-later licence.</p>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · A <a href="https://thinkopen.ro/">ThinkOpen</a> project.</p>
+    <p>Aton is free software, released under the GPL-3.0-or-later licence.</p>
   </footer>
 </div>
 </div>
