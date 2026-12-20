@@ -157,24 +157,68 @@ def head(lang, key, title, description, articol=None):
 </head>'''
 
 
-def header(lang, key):
+def text_simplu(h):
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"</(p|li|td|tr|pre|h[1-6])>", " ", h))).split())
+
+
+def note_pagina(corp):
+    """Notițele din lista din stânga: secțiunile cu data-titlu (prima pagină) sau titlurile h2 cu id (restul)."""
+    out = []
+    for m in re.finditer(r'<section id="([^"]+)" data-titlu="([^"]+)" data-rezumat="([^"]*)"( data-fixata)?', corp):
+        out.append((m.group(1), m.group(2), m.group(3), bool(m.group(4))))
+    if out:
+        return out
+    for m in re.finditer(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>(.*?)(?=<h2 |\Z)', corp, re.S):
+        out.append((m.group(1), text_simplu(m.group(2)), text_simplu(m.group(3))[:110], False))
+    return out
+
+
+def lista(lang, key, corp):
+    """Coloana din stânga, ca lista de notițe din Aton: logo, limba, căutarea pe pagină și notițele paginii."""
     n, m = (0, 1) if lang == "en" else (1, 0)
     me = PAGES[key][n]
-    sectiune = "news" if key.startswith("stire:") else key
-    links = "".join(f'<a href="{rel(me, PAGES[k][n])}"{" aria-current=\"page\"" if k == sectiune else ""}>{name}</a>' for k, name in NAV[lang])
     alta = rel(me, PAGES[key][m]) + ("?lang=en" if lang == "ro" else "")
     limba = ("ro", "Română") if lang == "en" else ("en", "English")
-    sari = "Skip to content" if lang == "en" else "Sari la conținut"
-    instal = ("#install", "Install") if lang == "en" else ("#instalare", "Instalează")
-    return f'''<a class="sari" href="#continut">{sari}</a>
-<header class="sus">
-  <div class="w">
-    <a class="logo" href="{rel(me, PAGES["home"][n])}"><img src="{root(me)}assets/img/aton.svg" alt="" width="32" height="32">Aton</a>
-    <nav aria-label="{"Main" if lang == "en" else "Principal"}">{links}</nav>
+    note = note_pagina(corp)
+    if not note:
+        # o pagină fără capitole (lista de știri): paginile site-ului
+        note = [("@" + k, t, d, False) for k, (t, d) in {
+            "home": (("Home", "Acasă")[n], TEXTE["home"][lang][1]),
+            "docs": (("Documentation", "Documentație")[n], TEXTE["docs"][lang][1]),
+            "privacy": (("Privacy", "Confidențialitate")[n], TEXTE["privacy"][lang][1]),
+        }.items()]
+    li = []
+    for i, (id_, titlu, rez, fix) in enumerate(note):
+        href = rel(me, PAGES[id_[1:]][n]) if id_.startswith("@") else "#" + id_
+        pin = '<svg class="pin" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h6l-1 5 3 3v1H9v5l-1 1-1-1v-5H3V9l3-3z" fill="currentColor"/></svg>' if fix else ""
+        li.append(f'<a href="{href}" data-tinta="{"" if id_.startswith("@") else id_}"><b>{pin}{html.escape(titlu)}</b><small>{html.escape(rez)}</small></a>')
+    cauta = ("Search this page", "Caută pe pagină")[n]
+    pagini = ("On this page", "Pe această pagină")[n]
+    gol = ("Nothing found on this page.", "Nimic găsit pe pagina aceasta.")[n]
+    return f'''<aside class="lista">
+  <div class="cap-l">
+    <a class="logo" href="{rel(me, PAGES["home"][n])}"><img src="{root(me)}assets/img/aton.svg" alt="" width="30" height="30">Aton</a>
     <a class="limba" href="{alta}" hreflang="{limba[0]}" lang="{limba[0]}">{limba[1]}</a>
-    <a class="pastila" href="{"" if key == "home" else rel(me, PAGES["home"][n])}{instal[0]}">{instal[1]}</a>
   </div>
-</header>'''
+  <label class="cauta-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="cauta-site" type="search" placeholder="{cauta}" aria-label="{cauta}" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
+  <nav class="note-l" aria-label="{pagini}">
+    {"".join(li)}
+    <p class="gol-l" hidden>{gol}</p>
+  </nav>
+</aside>'''
+
+
+def bara(lang, key):
+    """Bara de sus a paginii din dreapta: legăturile site-ului și Instalează."""
+    n = 0 if lang == "en" else 1
+    me = PAGES[key][n]
+    sectiune = "news" if key.startswith("stire:") else key
+    links = "".join(f'<a href="{rel(me, PAGES[k][n])}"{" aria-current=\"page\"" if k == sectiune else ""}>{name}</a>' for k, name in [("home", ("Home", "Acasă")[n])] + NAV[lang])
+    instal = ("#install", "Install") if lang == "en" else ("#instalare", "Instalează")
+    return f'''<header class="bara-d">
+    <nav aria-label="{"Main" if lang == "en" else "Principal"}">{links}</nav>
+    <a class="pastila" href="{"" if key == "home" else rel(me, PAGES["home"][n])}{instal[0]}">{instal[1]}</a>
+  </header>'''
 
 
 def footer(lang, key):
@@ -190,15 +234,9 @@ def footer(lang, key):
         proiect, legal = "Un proiect <a href=\"https://thinkopen.ro/\">ThinkOpen</a>.", "Aton este un program liber, sub licența GPL-3.0-or-later."
     nav = "".join(f'<a href="{h}">{t}</a>' for h, t in links)
     return f'''<footer>
-  <div class="w">
     <nav aria-label="{"Footer" if lang == "en" else "Subsol"}">{nav}</nav>
-    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · {proiect}</p>
-    <p>{legal}</p>
-  </div>
-</footer>
-</body>
-</html>
-'''
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · {proiect} {legal}</p>
+  </footer>'''
 
 
 def ultima_schimbare(path):
@@ -220,8 +258,11 @@ def scrie(path, text):
 def pagina(lang, key, corp, title, description, lata=False, articol=None):
     me = PAGES[key][0 if lang == "en" else 1]
     corp = completeaza(corp, lang, me)
-    main = f'<main id="continut">\n{corp}\n</main>' if lata else f'<main id="continut" class="pagina">\n{corp}\n</main>'
-    scrie(me, "\n".join([head(lang, key, title, description, articol), "<body>", header(lang, key), main, footer(lang, key)]))
+    sari = "Skip to content" if lang == "en" else "Sari la conținut"
+    clasa = "hartie acasa" if lata else "hartie"
+    scrie(me, "\n".join([head(lang, key, title, description, articol), "<body>", f'<a class="sari" href="#continut">{sari}</a>',
+                         '<div class="aplicatie">', completeaza(lista(lang, key, corp), lang, me), '<div class="dreapta">', bara(lang, key),
+                         f'  <main id="continut" class="{clasa}">\n{corp}\n  </main>', footer(lang, key), "</div>", "</div>", "</body>", "</html>", ""]))
 
 
 def citeste(nume):

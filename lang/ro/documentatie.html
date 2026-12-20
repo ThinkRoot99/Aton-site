@@ -26,38 +26,32 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../assets/fonts/rs-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=000136f7d4">
-<script src="../../assets/js/main.js?v=0d86ef2312" defer></script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=dfb326166b">
+<script src="../../assets/js/main.js?v=64ddab462e" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
-<header class="sus">
-  <div class="w">
-    <a class="logo" href="./"><img src="../../assets/img/aton.svg" alt="" width="32" height="32">Aton</a>
-    <nav aria-label="Principal"><a href="documentatie.html" aria-current="page">Documentație</a><a href="stiri.html">Știri</a></nav>
+<div class="aplicatie">
+<aside class="lista">
+  <div class="cap-l">
+    <a class="logo" href="./"><img src="../../assets/img/aton.svg" alt="" width="30" height="30">Aton</a>
     <a class="limba" href="../../docs.html?lang=en" hreflang="en" lang="en">English</a>
-    <a class="pastila" href="./#instalare">Instalează</a>
   </div>
-</header>
-<main id="continut" class="pagina">
+  <label class="cauta-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="cauta-site" type="search" placeholder="Caută pe pagină" aria-label="Caută pe pagină" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
+  <nav class="note-l" aria-label="Pe această pagină">
+    <a href="#instalare" data-tinta="instalare"><b>Instalarea</b><small>Aton vine ca Flatpak, din depozitul Flatpak ThinkOpen, semnat, și ca AppImage, pe pagina versiunilor. Amândouă</small></a><a href="#primii-pasi" data-tinta="primii-pasi"><b>Primii pași</b><small>Fereastra are două părți: în stânga, căutarea și lista notițelor, cele mai noi sus; în dreapta, notița deschis</small></a><a href="#salvare" data-tinta="salvare"><b>Salvarea</b><small>Aton salvează singur, ca să nu se piardă nicio literă: la o clipă (0,3 secunde) după ce te oprești din scris; </small></a><a href="#cautare" data-tinta="cautare"><b>Căutarea</b><small>Apeși Ctrl+F sau dai clic în căsuța de sus și scrii. Lista se strânge pe măsură ce scrii și caută în titluri ș</small></a><a href="#markdown" data-tinta="markdown"><b>Markdown</b><small>Notițele sunt text simplu, în Markdown. Aton evidențiază semnele cele mai folosite, iar semnele rămân în text,</small></a><a href="#fixate" data-tinta="fixate"><b>Notițele fixate</b><small>Notițele de care ai nevoie des le fixezi sus în listă: Ctrl+P, butonul cu pioneză de deasupra notiței, sau cli</small></a><a href="#stergere" data-tinta="stergere"><b>Ștergerea</b><small>Ștergi notița deschisă cu Ctrl+D, cu butonul coș de deasupra ei sau din meniul de la clic dreapta; în listă me</small></a><a href="#fisiere" data-tinta="fisiere"><b>Fișierele tale</b><small>Fiecare notiță e un fișier .md în dosarul Aton din Documente (de obicei ~/Documente/Aton). Meniul ☰ are Deschi</small></a><a href="#din-afara" data-tinta="din-afara"><b>Fișiere din afară</b><small>Aton citește fișiere text (.txt) și Markdown (.md). Le aduci ca notițe noi, iar fișierul original rămâne neati</small></a><a href="#mouse" data-tinta="mouse"><b>Cu mouse-ul</b><small>Clic pe o notiță o deschide; clic dreapta (sau apăsat lung, pe ecranele tactile) arată meniul ei: fixează sus,</small></a><a href="#scurtaturi" data-tinta="scurtaturi"><b>Scurtături de taste</b><small>Toată aplicația merge și numai din tastatură. Ctrl+? le arată pe toate, în Aton. TasteleCe fac Ctrl+N Notiță n</small></a><a href="#dezinstalare" data-tinta="dezinstalare"><b>Dezinstalarea</b><small>Dezinstalarea scoate aplicația, nu notițele: ele rămân în dosarul Aton din Documente până îl ștergi tu. Flatpa</small></a><a href="#ajutor" data-tinta="ajutor"><b>Ajutor</b><small>Ai găsit ceva care nu merge sau ai o idee? Deschide o problemă pe GitHub sau scrie la contact@thinkopen.ro. Co</small></a>
+    <p class="gol-l" hidden>Nimic găsit pe pagina aceasta.</p>
+  </nav>
+</aside>
+<div class="dreapta">
+<header class="bara-d">
+    <nav aria-label="Principal"><a href="./">Acasă</a><a href="documentatie.html" aria-current="page">Documentație</a><a href="stiri.html">Știri</a></nav>
+    <a class="pastila" href="./#instalare">Instalează</a>
+  </header>
+  <main id="continut" class="hartie">
 <h1>Documentația Aton</h1>
 <p class="lead">Tot ce face Aton, pe o singură pagină: cum îl instalezi, cum scrii și cum îți găsești notițele.</p>
 
-<nav class="cuprins" aria-label="Cuprins">
-  <a href="#instalare">Instalarea</a>
-  <a href="#primii-pasi">Primii pași</a>
-  <a href="#salvare">Salvarea</a>
-  <a href="#cautare">Căutarea</a>
-  <a href="#markdown">Markdown</a>
-  <a href="#fixate">Notițele fixate</a>
-  <a href="#stergere">Ștergerea</a>
-  <a href="#fisiere">Fișierele tale</a>
-  <a href="#din-afara">Fișiere din afară</a>
-  <a href="#mouse">Cu mouse-ul</a>
-  <a href="#scurtaturi">Scurtături de taste</a>
-  <a href="#dezinstalare">Dezinstalarea</a>
-  <a href="#ajutor">Ajutor</a>
-</nav>
 
 <h2 id="instalare">Instalarea</h2>
 <p>Aton vine ca Flatpak, din <a href="https://flatpak.thinkopen.ro/">depozitul Flatpak ThinkOpen</a>, semnat, și ca AppImage, pe <a href="https://github.com/ThinkRoot99/Aton/releases/latest">pagina versiunilor</a>. Amândouă merg pe Debian 13, Ubuntu 24.04 și Linux Mint 22 sau mai noi, Fedora, openSUSE Leap 16, Arch și alte distribuții cel puțin la fel de noi.</p>
@@ -197,13 +191,12 @@ rm ~/.local/share/icons/hicolor/symbolic/apps/io.github.ThinkRoot99.Aton-symboli
 <h2 id="ajutor">Ajutor</h2>
 <p>Ai găsit ceva care nu merge sau ai o idee? Deschide o problemă pe <a href="https://github.com/ThinkRoot99/Aton/issues">GitHub</a> sau scrie la <a href="mailto:contact@thinkopen.ro">contact@thinkopen.ro</a>. Codul sursă și instrucțiunile de construire sunt pe <a href="https://github.com/ThinkRoot99/Aton">GitHub</a>.</p>
 
-</main>
+  </main>
 <footer>
-  <div class="w">
     <nav aria-label="Subsol"><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a><a href="mailto:contact@thinkopen.ro">Contact</a><a href="confidentialitate.html">Confidențialitate</a><a href="https://github.com/ThinkRoot99/Aton">Codul sursă</a><a href="stiri.xml">RSS</a></nav>
-    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>.</p>
-    <p>Aton este un program liber, sub licența GPL-3.0-or-later.</p>
-  </div>
-</footer>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>. Aton este un program liber, sub licența GPL-3.0-or-later.</p>
+  </footer>
+</div>
+</div>
 </body>
 </html>

@@ -198,12 +198,90 @@ document.querySelectorAll(".copiaza").forEach(function (b) {
   });
 });
 
-// Secțiunile apar pe rând la derulare; nimic din toate astea la „mișcare redusă”.
+// Lista din stânga: notița în care ești se vede aleasă, iar căutarea de sus caută pe toată pagina, ca în Aton:
+// fără diacritice și fără litere mari, toate cuvintele, în orice ordine. Enter duce la primul cuvânt găsit, Esc golește.
 (function () {
-  if (!document.querySelector(".acasa") || matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
-  document.documentElement.classList.add("js");
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("vazut"); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".apare").forEach(function (x) { io.observe(x); });
+  var input = document.getElementById("cauta-site");
+  if (!input) return;
+  var main = document.getElementById("continut");
+  var linkuri = [].slice.call(document.querySelectorAll(".note-l a[data-tinta]")).filter(function (a) { return a.getAttribute("data-tinta"); });
+  var gol = document.querySelector(".gol-l");
+  var litera = function (c) { var f = c.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); return f.length === 1 ? f : c; };
+  var pliaza = function (s) { return s.split("").map(litera).join(""); };
+  // fiecare notiță: secțiunea ei (prima pagină) sau titlul h2 cu tot ce urmează până la următorul h2
+  var bucati = linkuri.map(function (a) {
+    var t = document.getElementById(a.getAttribute("data-tinta")), el = [t];
+    if (t && t.tagName === "H2") { var x = t.nextElementSibling; while (x && x.tagName !== "H2") { el.push(x); x = x.nextElementSibling; } }
+    return { a: a, tinta: t, el: el.filter(Boolean) };
+  });
+  // notița aleasă urmează derularea
+  var alege = function (b) { linkuri.forEach(function (a) { a.setAttribute("aria-current", b && a === b.a ? "true" : "false"); }); };
+  var cadru = 0;
+  var urmareste = function () {
+    var ales = bucati[0];
+    bucati.forEach(function (b) { if (b.tinta && b.tinta.getBoundingClientRect().top < 140) ales = b; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4 && bucati.length) ales = bucati[bucati.length - 1];
+    alege(ales);
+    if (ales && innerWidth <= 900) { var l = ales.a.parentNode; l.scrollLeft = ales.a.offsetLeft - 14; }
+  };
+  addEventListener("scroll", function () { cancelAnimationFrame(cadru); cadru = requestAnimationFrame(urmareste); }, { passive: true });
+  urmareste();
+
+  var curata = function () {
+    [].slice.call(main.querySelectorAll("mark.gasit")).forEach(function (m) {
+      var p = m.parentNode; p.replaceChild(document.createTextNode(m.textContent), m); p.normalize();
+    });
+  };
+  var cauta = function () {
+    curata();
+    var q = pliaza(input.value).split(/\s+/).filter(Boolean), gasite = 0;
+    bucati.forEach(function (b) {
+      var text = pliaza(b.el.map(function (e) { return e.textContent; }).join(" "));
+      var ok = q.every(function (w) { return text.indexOf(w) >= 0; });
+      b.a.hidden = !ok;
+      b.potrivit = ok && q.length > 0;
+      if (ok) gasite++;
+    });
+    if (gol) gol.hidden = gasite > 0;
+    if (!q.length) return;
+    // cuvintele găsite, evidențiate în notițele care le au pe toate (nu în fereastra de încercat, care are căutarea ei)
+    bucati.filter(function (b) { return b.potrivit; }).forEach(function (b) {
+      b.el.forEach(function (e) {
+        var w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+          return n.parentNode.closest(".demo, script, template, mark") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+        var noduri = []; while (w.nextNode()) noduri.push(w.currentNode);
+        noduri.forEach(function (n) {
+          var f = pliaza(n.nodeValue), poz = [];
+          q.forEach(function (c) { var k = 0; while ((k = f.indexOf(c, k)) >= 0) { poz.push([k, k + c.length]); k += c.length; } });
+          if (!poz.length) return;
+          poz.sort(function (x, y) { return x[0] - y[0]; });
+          var frag = document.createDocumentFragment(), la = 0;
+          poz.forEach(function (p) {
+            if (p[0] < la) return;
+            frag.appendChild(document.createTextNode(n.nodeValue.slice(la, p[0])));
+            var m = document.createElement("mark"); m.className = "gasit"; m.textContent = n.nodeValue.slice(p[0], p[1]);
+            frag.appendChild(m); la = p[1];
+          });
+          frag.appendChild(document.createTextNode(n.nodeValue.slice(la)));
+          n.parentNode.replaceChild(frag, n);
+        });
+      });
+    });
+  };
+  input.addEventListener("input", cauta);
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var m = main.querySelector("mark.gasit");
+      main.querySelectorAll("mark.prima").forEach(function (x) { x.classList.remove("prima"); });
+      if (m) { m.classList.add("prima"); m.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
+    }
+    if (e.key === "Escape") { input.value = ""; cauta(); }
+  });
+  // „/” duce în căutare, ca în multe site-uri; Ctrl+F rămâne căutarea browserului
+  addEventListener("keydown", function (e) {
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+      e.preventDefault(); input.focus(); input.select();
+    }
+  });
 })();

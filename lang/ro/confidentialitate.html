@@ -26,20 +26,29 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="../../assets/fonts/rs-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/css/style.css?v=000136f7d4">
-<script src="../../assets/js/main.js?v=0d86ef2312" defer></script>
+<link rel="stylesheet" href="../../assets/css/style.css?v=dfb326166b">
+<script src="../../assets/js/main.js?v=64ddab462e" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
-<header class="sus">
-  <div class="w">
-    <a class="logo" href="./"><img src="../../assets/img/aton.svg" alt="" width="32" height="32">Aton</a>
-    <nav aria-label="Principal"><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a></nav>
+<div class="aplicatie">
+<aside class="lista">
+  <div class="cap-l">
+    <a class="logo" href="./"><img src="../../assets/img/aton.svg" alt="" width="30" height="30">Aton</a>
     <a class="limba" href="../../privacy.html?lang=en" hreflang="en" lang="en">English</a>
-    <a class="pastila" href="./#instalare">Instalează</a>
   </div>
-</header>
-<main id="continut" class="pagina">
+  <label class="cauta-l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg><input id="cauta-site" type="search" placeholder="Caută pe pagină" aria-label="Caută pe pagină" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
+  <nav class="note-l" aria-label="Pe această pagină">
+    <a href="./" data-tinta=""><b>Acasă</b><small>Notițe pentru Linux care își salvează singure fiecare literă și pe care le găsești într-o clipă, chiar și fără diacritice. Fișiere Markdown simple, gratuit, fără cont.</small></a><a href="documentatie.html" data-tinta=""><b>Documentație</b><small>Cum instalezi Aton, cum îți scrii și îți găsești notițele și tot ce face din tastatură sau cu mouse-ul.</small></a><a href="confidentialitate.html" data-tinta=""><b>Confidențialitate</b><small>Aton nu adună nimic despre tine, iar site-ul acesta nu te urmărește.</small></a>
+    <p class="gol-l" hidden>Nimic găsit pe pagina aceasta.</p>
+  </nav>
+</aside>
+<div class="dreapta">
+<header class="bara-d">
+    <nav aria-label="Principal"><a href="./">Acasă</a><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a></nav>
+    <a class="pastila" href="./#instalare">Instalează</a>
+  </header>
+  <main id="continut" class="hartie">
 <h1>Confidențialitate</h1>
 <p class="lead">Pe scurt: Aton nu adună nimic despre tine. Notițele tale rămân pe calculatorul tău, iar site-ul acesta nu te urmărește.</p>
 <p class="data">Actualizat: 20 decembrie 2026</p>
@@ -78,13 +87,12 @@
   <h2>Contact</h2>
 <p>Pentru orice întrebare despre confidențialitate, scrie la <a href="mailto:contact@thinkopen.ro">contact@thinkopen.ro</a>.</p>
 
-</main>
+  </main>
 <footer>
-  <div class="w">
     <nav aria-label="Subsol"><a href="documentatie.html">Documentație</a><a href="stiri.html">Știri</a><a href="mailto:contact@thinkopen.ro">Contact</a><a href="confidentialitate.html">Confidențialitate</a><a href="https://github.com/ThinkRoot99/Aton">Codul sursă</a><a href="stiri.xml">RSS</a></nav>
-    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>.</p>
-    <p>Aton este un program liber, sub licența GPL-3.0-or-later.</p>
-  </div>
-</footer>
+    <p>Copyleft <span class="copyleft" aria-hidden="true">©</span> 2026 · Aton · Un proiect <a href="https://thinkopen.ro/">ThinkOpen</a>. Aton este un program liber, sub licența GPL-3.0-or-later.</p>
+  </footer>
+</div>
+</div>
 </body>
 </html>
